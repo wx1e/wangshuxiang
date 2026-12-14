@@ -20,7 +20,7 @@ const LABELS = {
     rider: "Technical rider", request: "Booking enquiry", resume: "Download résumé",
     lessonInquiry: "Lesson inquiry", bookingInquiry: "Booking inquiry",
     name: "Name", email: "Email", message: "Message", send: "Send",
-    kind: "I'm asking about", kindLesson: "Lessons", kindBooking: "A performance",
+    kind: "I'm asking about", kindLesson: "Lessons", kindBooking: "A performance", kindOther: "Something else",
     tickets: "Tickets", details: "More", next: "Next", latest: "Latest release", readBio: "Read biography",
     allRecordings: "All recordings", watch: "Watch", allVideos: "All videos", moreProjects: "Earlier and more", pieces: "pieces", downloads: "Downloads", photos: "Photos", hires: "High-res",
     kit: "Press kit (all files)", management: "Management", general: "General enquiries", pressContact: "Press",
@@ -43,7 +43,7 @@ const LABELS = {
     rider: "技術需求", request: "演出邀約", resume: "下載履歷",
     lessonInquiry: "課程查詢", bookingInquiry: "演出邀約",
     name: "姓名", email: "電郵", message: "訊息", send: "送出",
-    kind: "查詢類別", kindLesson: "課程", kindBooking: "演出",
+    kind: "查詢類別", kindLesson: "課程", kindBooking: "演出", kindOther: "其他",
     tickets: "購票", details: "詳情", next: "下一場", latest: "最新專輯", readBio: "閱讀簡歷",
     allRecordings: "全部錄音", watch: "觀看", allVideos: "全部影片", moreProjects: "更多與過往", pieces: "首", downloads: "下載", photos: "照片", hires: "高解析度",
     kit: "媒體資料包（全部檔案）", management: "經理人", general: "一般查詢", pressContact: "媒體查詢",
@@ -224,11 +224,15 @@ function render(S, o) {
       (m.phone ? '<p><a href="tel:' + esc(String(m.phone).replace(/\s/g, "")) + '">' + esc(m.phone) + "</a></p>" : "") + "</div>");
     const press = CO.pressEmail ? '<div class="contact-col"><' + HX + ' class="block-title">' + esc(L("pressContact")) + "</" + HX + '><p><a href="mailto:' + esc(CO.pressEmail) + '">' + esc(CO.pressEmail) + "</a></p></div>" : "";
     const form = CO.formEndpoint ? '<div class="contact-col contact-form"><form class="form" action="' + u(CO.formEndpoint) + '" method="POST">' +
-      "<label>" + esc(L("kind")) + '<select name="type"><option>' + esc(L(MULTI ? "kindBooking" : "kindLesson")) + "</option><option>" + esc(L(MULTI ? "kindLesson" : "kindBooking")) + "</option></select></label>" +
+      "<label>" + esc(L("kind")) + '<select name="type">' + list([has(TE.offers) ? "kindLesson" : "", (has(PE.programs) || has(PE.media)) ? "kindBooking" : "", "kindOther"].filter(Boolean), k => "<option>" + esc(L(k)) + "</option>") + "</select></label>" +
       "<label>" + esc(L("name")) + '<input name="name" required autocomplete="name"></label>' +
       "<label>" + esc(L("email")) + '<input type="email" name="email" required autocomplete="email"></label>' +
       '<label class="full">' + esc(L("message")) + '<textarea name="message" rows="5" required></textarea></label>' +
-      '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">' +
+      // spam trap (Formspree reads _gotcha, FormSubmit reads _honey); FormSubmit also takes a subject and a table layout
+      (/formsubmit\.co/.test(CO.formEndpoint)
+        ? '<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">' +
+          '<input type="hidden" name="_subject" value="' + esc("Website message for " + t(P.name)) + '"><input type="hidden" name="_template" value="table">'
+        : '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">') +
       '<button class="btn btn-primary" type="submit">' + esc(L("send")) + "</button></form></div>" : "";
     const doors = (!CO.formEndpoint && !MULTI) ? '<div class="doors">' +
       (has(TE.offers) ? '<a class="btn btn-primary" href="' + inquiryHref("lessonInquiry") + '">' + esc(L("lessonInquiry")) + "</a>" : "") +
