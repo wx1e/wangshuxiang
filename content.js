@@ -189,15 +189,8 @@ window.SITE = {
     pressEmail: "",
     formEndpoint: "https://formsubmit.co/xwscello@gmail.com",   // messages go to her email; the first one asks her to click Activate
     social: [
-       {
-          platform: "Instagram",
-          url: "https://www.instagram.com/wangshuxx/"
-       },
-       {
-          platform: "Youtube",
-          url: "http://www.youtube.com/@wangshuxiang"
-       }
-    ],
-     socialText: "Follow me on Instagram and Youtube" 
+      { label: "Instagram", url: "https://www.instagram.com/wangshuxx/" },
+      { label: "YouTube", url: "https://www.youtube.com/@wangshuxiang" }
+    ]
   }
 };
