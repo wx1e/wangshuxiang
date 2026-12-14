@@ -124,7 +124,8 @@ window.SITE = {
       { src: "assets/wangshu-xiang-on-stage-1.jpg", credit: "", alt: "Wangshu Xiang performing with an orchestra", focus: "50% 21%" },
       { src: "assets/wangshu-xiang-rooftop.jpg", credit: "", alt: "Wangshu Xiang with her cello on a New York rooftop" }
     ],
-    files: [],
+    photoGrid: false,         // no photo grid on Biography; presenters get all photos in one ZIP below
+    files: [ { label: "Press photos (high resolution, ZIP)", file: "assets/wangshu-xiang-press-photos.zip" } ],
     kit: ""
   },
 
