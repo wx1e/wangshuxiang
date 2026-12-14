@@ -187,7 +187,7 @@ window.SITE = {
     responseTime: "",
     management: [],
     pressEmail: "",
-    formEndpoint: "https://formsubmit.co/xwscello@gmail.com",   // messages go to her email; the first one asks her to click Activate
+    Formspree: "https://formsubmit.co/xwscello@gmail.com",   // messages go to her email; the first one asks her to click Activate
     social: []                // TODO: her YouTube channel / Instagram links
   }
 };
