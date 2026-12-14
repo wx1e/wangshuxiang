@@ -253,10 +253,10 @@ exports.render = function (S, o, H) {
 
     contact() {
       const perf = (t(PE.intro) || has(book) || PE.riderLink) ? (t(PE.intro) ? '<div class="sv-text"><p>' + T(PE.intro) + "</p></div>" : "") +
-        '<ul class="sv-lines sv-doors"><li>' + go(H.inquiryHref("bookingInquiry"), L("request")) + "</li>" +
+        '<ul class="sv-lines sv-doors">' + (CO.formEndpoint ? "" : "<li>" + go(H.inquiryHref("bookingInquiry"), L("request")) + "</li>") +
         (has(book) && PAGES.recordings ? "<li>" + go(href("recordings"), navLabel("recordings")) + "</li>" : "") +
         (PE.riderLink ? "<li>" + go(u(PE.riderLink), L("rider"), ext(PE.riderLink)) + "</li>" : "") + "</ul>" : "";
-      const teach = PAGES.teaching ? '<ul class="sv-lines sv-doors"><li>' + go(H.inquiryHref("lessonInquiry"), L("lessonInquiry")) + "</li><li>" + go(href("teaching"), L("teaching")) + "</li></ul>" : "";
+      const teach = PAGES.teaching ? '<ul class="sv-lines sv-doors">' + (CO.formEndpoint ? "" : "<li>" + go(H.inquiryHref("lessonInquiry"), L("lessonInquiry")) + "</li>") + "<li>" + go(href("teaching"), L("teaching")) + "</li></ul>" : "";
       return head(L("contact")) + band("fog", '<div class="sv-contact">' + H.contactBody() + "</div>" +
         sec(W("performances"), perf, "sv-sec-doors", "h2", true) + sec(W("lessons"), teach, "sv-sec-doors", "h2", true));
     },
