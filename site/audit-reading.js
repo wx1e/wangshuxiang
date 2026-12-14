@@ -1,0 +1,11 @@
+const { chromium } = require('playwright-core');
+const http=require('http'),fs=require('fs'),path=require('path');const [dist,label]=process.argv.slice(2).map((a,i)=>i===0?require("path").resolve(a):a);
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
+const srv=http.createServer((q,r)=>{let p=path.join(dist,decodeURIComponent(q.url.split('?')[0]));if(p.endsWith('/'))p+='index.html';fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{'content-type':types[path.extname(p)]||''});r.end(b)}})}).listen(0);
+(async()=>{const b=await chromium.launch();const port=srv.address().port;
+for(const [vw,dev] of [[390,'phone'],[1440,'desktop']]){const pg=await b.newPage({viewport:{width:vw,height:900}});
+for(const f of ['index','biography','teaching']){await pg.goto(`http://localhost:${port}/${f}.html`);await pg.evaluate(()=>document.fonts.ready);
+const r=await pg.evaluate(()=>{const seen={};[...document.querySelectorAll('main p, main dd, main li:not(:has(p,div,span,h3,h4))')].filter(e=>e.offsetParent&&e.textContent.trim().length>90).forEach(e=>{const cs=getComputedStyle(e);const fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)/fs;const w=e.getBoundingClientRect().width;
+const cv=document.createElement('canvas').getContext('2d');cv.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const avg=cv.measureText('the quick brown fox jumps over a lazy dog').width/41;
+const key=`${e.tagName}.${(e.className||"").toString().split(" ")[0]} ${cs.maxWidth} ${cs.fontFamily.split(',')[0]} ${fs}px lh${lh.toFixed(2)} ~${Math.round(w/avg)}cpl ${cs.color}`;seen[key]=(seen[key]||0)+1});return seen});
+for(const [k,n] of Object.entries(r))console.log(`${label} ${dev} ${f}: ${k} ×${n}`)}await pg.close()}await b.close();srv.close()})();
