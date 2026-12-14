@@ -34,6 +34,10 @@ function sameWork(a, b) {
 
 exports.render = function (S, o, H) {
   const { t, L, esc, T, has, u, ext, list, paras, href, fmt, img, P, TE, PE, AB, CO, PR, page, lang } = H;
+  // "A · B · C" lists: each short item stays on one line (up to 30 characters, e.g. "History of the Cello" (2027))
+  // "Degree — Institution, year": the part after the dash stays whole, so the line breaks at the dash
+  const dash = s => { const k = String(s).lastIndexOf(" — "); if (k < 0) return s; const tail = String(s).slice(k + 3); return tail.replace(/<[^>]+>/g, "").length <= 36 ? String(s).slice(0, k) + ' — <span class="sv-nw">' + tail + "</span>" : s; };
+  const keep = s => String(s).split(" · ").map(x => x.replace(/<[^>]+>/g, "").length <= 30 ? '<span class="sv-nw">' + x + "</span>" : x).join(" · ");
   const W = k => (WORDS[lang] && WORDS[lang][k]) || WORDS.en[k] || k;
   const pair = s => { const x = H.splitTitle({ title: s }); return { c: x[0], k: x[1] }; };
 
@@ -206,7 +210,7 @@ exports.render = function (S, o, H) {
         (upd ? "<span>" + esc(L("updated")) + " " + esc(upd) + "</span>" : "") + '<span class="sr-only" role="status" aria-live="polite"></span></div>' +
         '<p class="bio-note">' + esc(L("bioNote")) + "</p></div>";
       const groups = (AB.credentials || []).map(c => ({ h: t(c.heading), items: (c.items || []).map(t) })).concat(has(PE.venues) ? [{ h: L("venues"), items: PE.venues.map(t) }] : []);
-      const creds = has(groups) ? '<dl class="sv-dl">' + list(groups, c => "<div><dt class=\"sv-cap\">" + esc(c.h) + "</dt>" + list(c.items, i => "<dd>" + T(i) + "</dd>") + "</div>") + "</dl>" : "";
+      const creds = has(groups) ? '<dl class="sv-dl">' + list(groups, c => "<div><dt class=\"sv-cap\">" + esc(c.h) + "</dt>" + list(c.items, i => "<dd>" + dash(T(i)) + "</dd>") + "</div>") + "</dl>" : "";
       const photos = has(PR.photos) ? '<ul class="sv-photos">' + list(PR.photos, ph => "<li>" + img(ph.src, { alt: t(ph.alt || P.name), sizes: "(max-width: 720px) 45vw, 240px" }) +
         '<p class="pp-meta">' + (ph.credit ? "<span>© " + T(ph.credit) + "</span>" : "") + goi(u(ph.hires || ph.src), L("hires") + ": " + t(ph.alt || P.name), " download", "down") + "</p></li>") + "</ul>" : "";
       return head(L("biography")) + band("fog", '<div class="sv-split' + (photo ? "" : " sv-split-bare") + '">' + photo + text + "</div>", "sv-band-split") +
@@ -237,8 +241,8 @@ exports.render = function (S, o, H) {
 
     teaching() {
       const offers = has(TE.offers) ? '<ul class="sv-offers">' + list(TE.offers, f => '<li><h2 class="sv-offer-t">' + T(f.name) + "</h2>" +
-        '<p class="sv-cap sv-offer-who">' + T(f.who) + "</p>" +
-        '<p class="sv-offer-f">' + [t(f.format), t(f.length), t(f.price)].filter(Boolean).map(esc).join(" · ") + "</p></li>") + "</ul>" +
+        '<p class="sv-cap sv-offer-who">' + keep(T(f.who)) + "</p>" +
+        '<p class="sv-offer-f">' + keep([t(f.format), t(f.length), t(f.price)].filter(Boolean).map(esc).join(" · ")) + "</p></li>") + "</ul>" +
         '<div class="sv-cta">' + (t(TE.trialNote) ? "<p>" + T(TE.trialNote) + "</p>" : "") + '<p class="sv-more">' + go(H.inquiryHref("lessonInquiry"), L("trial")) + "</p></div>" : "";
       const lect = has(lectures) ? '<ul class="sv-lect">' + list(lectures, p => '<li><span class="sv-cap sv-lect-y">' + T(p.dates) + '</span><span class="sv-lect-t">' + (p.link ? '<a href="' + u(p.link) + '"' + ext(p.link) + ">" + T(p.title) + "</a>" : T(p.title)) + "</span>" +
         '<span class="sv-lect-d">' + T(p.with) + "</span></li>") + "</ul>" : "";
