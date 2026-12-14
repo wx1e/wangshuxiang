@@ -211,7 +211,8 @@ exports.render = function (S, o, H) {
         '<p class="bio-note">' + esc(L("bioNote")) + "</p></div>";
       const groups = (AB.credentials || []).map(c => ({ h: t(c.heading), items: (c.items || []).map(t) })).concat(has(PE.venues) ? [{ h: L("venues"), items: PE.venues.map(t) }] : []);
       const creds = has(groups) ? '<dl class="sv-dl">' + list(groups, c => "<div><dt class=\"sv-cap\">" + esc(c.h) + "</dt>" + list(c.items, i => "<dd>" + dash(T(i)) + "</dd>") + "</div>") + "</dl>" : "";
-      const photos = has(PR.photos) ? '<ul class="sv-photos">' + list(PR.photos, ph => "<li>" + img(ph.src, { alt: t(ph.alt || P.name), sizes: "(max-width: 720px) 45vw, 240px" }) +
+      // press.photoGrid: false hides the photo grid on Biography (photos still appear as stage bands; offer them as one ZIP via press.files)
+      const photos = has(PR.photos) && PR.photoGrid !== false ? '<ul class="sv-photos">' + list(PR.photos, ph => "<li>" + img(ph.src, { alt: t(ph.alt || P.name), sizes: "(max-width: 720px) 45vw, 240px" }) +
         '<p class="pp-meta">' + (ph.credit ? "<span>© " + T(ph.credit) + "</span>" : "") + goi(u(ph.hires || ph.src), L("hires") + ": " + t(ph.alt || P.name), " download", "down") + "</p></li>") + "</ul>" : "";
       return head(L("biography")) + band("fog", '<div class="sv-split' + (photo ? "" : " sv-split-bare") + '">' + photo + text + "</div>", "sv-band-split") +
         band("slate", sec(L("reviews"), has(PR.quotes) ? quotes(PR.quotes) : "")) +
