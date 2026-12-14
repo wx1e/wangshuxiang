@@ -34,7 +34,7 @@ const srv = http.createServer((q, r) => { let p = path.join(dist, decodeURICompo
           const issues = [];
           if (nWords === 1) issues.push('orphan');
           else if (ratio < 0.2) issues.push('short-last');
-          if (el.matches('p,li,dd') && cpl > 85 && fs < 22) issues.push('long-measure~' + Math.round(cpl));
+          if (el.matches('p,li,dd') && lines.length > 1 && txt.length > 80 && cpl > 85 && fs < 22) issues.push('long-measure~' + Math.round(cpl));
           if (issues.length) out.push({ issues: issues.join(','), tag: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : ''), last: lastWords.slice(0, 40), text: txt.slice(0, 60) });
         });
         return out;
