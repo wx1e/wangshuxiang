@@ -1,0 +1,40 @@
+/* STAGE — dark, cinematic, concert-hall. Good for performance-first musicians. */
+
+:root{
+  --bg:#0e0e10; --card:#17171a; --ink:#f2efe9; --muted:#9a968f;
+  --line:#26262a; --line-strong:#3a3a40; --bar-bg:rgba(14,14,16,.82);
+  --accent:#e0b25a; --accent-ink:#e0b25a; --on-accent:#141210;
+  --font-display:"Archivo",Impact,sans-serif; --font-text:"Inter",system-ui,sans-serif;
+  --display-weight:800; --radius:2px; --pad:clamp(1.25rem,5vw,4.5rem); --pad-s:clamp(1rem,3vw,2rem);
+}
+h1,h2,.brand,.venues{font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+.brand{font-weight:800}
+
+/* Hero: full-screen image with name over it */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-portrait{display:none}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-img{transform:scale(1.03);animation:drift 18s ease-out forwards}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,16,.35) 0%,rgba(14,14,16,.1) 35%,rgba(14,14,16,.92) 85%,var(--bg) 100%)}
+.hero-text{position:relative;padding:0 var(--pad) 3rem;max-width:62rem}
+.hero h1{font-size:clamp(3.4rem,12vw,10rem);line-height:.86}
+.hero-title{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font-size:.95rem;margin-top:1.2rem}
+.hero-tagline{color:#cfcac2}
+@keyframes drift{to{transform:scale(1)}}
+
+/* Sections: big numbered headings, centred column */
+.section{max-width:1180px;margin:0 auto}
+.section-head{display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:1.2rem;margin-bottom:2rem}
+.section h2{font-size:clamp(2.6rem,7vw,5.5rem);line-height:.9}
+.card{transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card h3{font-stretch:85%;text-transform:uppercase;font-size:1.35rem}
+.offer dl div:last-child dd{font-size:1.1rem}
+.venues{font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);color:#d9d4cc}
+.venues li:not(:last-child)::after{content:"·";margin-left:1.5rem;color:var(--accent)}
+.quotes{max-width:1180px;margin:0 auto;border-color:var(--line)}
+blockquote p{font-family:var(--font-text);font-weight:500;font-size:1.3rem}
+blockquote{border-left:2px solid var(--accent);padding-left:1.4rem}
+.btn{text-transform:uppercase;letter-spacing:.08em;font-size:.82rem;font-weight:600}
+
+@media (prefers-reduced-motion:reduce){.hero-img{animation:none;transform:none}}

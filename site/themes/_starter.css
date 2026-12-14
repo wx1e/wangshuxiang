@@ -1,0 +1,23 @@
+/* STARTER THEME — loaded after site/themes/base.css. Replace freely.
+   Font families come from the `fonts` list in site/layouts/<name>.js. */
+:root{
+  --bg:#f6f5f1; --card:#f6f5f1; --ink:#141414; --muted:#5c5b57;
+  --line:#dddbd5; --line-strong:#141414; --bar-bg:rgba(246,245,241,.95);
+  --accent:#141414; --accent-ink:#141414; --on-accent:#f6f5f1;
+  --font-display:"EB Garamond",Georgia,serif; --font-text:"Inter",system-ui,sans-serif;
+  --radius:0; --pad:clamp(1.25rem,5vw,4rem);
+}
+.topbar{background:var(--bar-bg);box-shadow:0 1px 0 var(--line)}
+main>*{width:min(calc(100% - 2 * var(--pad)),1100px);margin-inline:auto}
+main>.hero{width:auto}
+.hero{position:relative;min-height:70svh;display:flex;align-items:flex-end;padding:0 var(--pad) 3rem;color:#fff;overflow:hidden}
+.hero-media{position:absolute;inset:0;background:#222}
+.hero-text{position:relative}
+.page-head{padding:9rem 0 2rem;border-bottom:1px solid var(--line);margin-bottom:3rem}
+.page-head h1{font-size:clamp(2.6rem,6vw,4.5rem)}
+.block{margin:0 auto 4rem}
+.block-title{margin-bottom:1.2rem}
+.lead{max-width:40rem}
+.listen{margin:0 0 1.5rem}
+.listen audio{width:100%;max-width:32rem;margin-top:.5rem}
+.footer{width:min(calc(100% - 2 * var(--pad)),1100px);margin:0 auto}

@@ -1,0 +1,99 @@
+/* RECITAL — classical, like a printed concert programme.
+   Ivory paper, old-style serif, centred composition, fine rules and small caps. */
+
+:root{
+  --bg:#fbf8f1; --card:#fffdf8; --ink:#231c17; --muted:#6f6359;
+  --line:#e6dccd; --line-strong:#cbbba3; --bar-bg:rgba(251,248,241,.92);
+  --accent:#6e1f2b; --accent-ink:#6e1f2b; --on-accent:#fbf8f1; --gold:#7a5f33;
+  --font-display:"Cormorant Garamond","Times New Roman",serif; --font-text:"EB Garamond",Georgia,serif;
+  --display-weight:400; --radius:0; --pad:clamp(1.25rem,6vw,5rem); --pad-s:clamp(1rem,3vw,2rem);
+}
+body{font-size:19px;line-height:1.65}
+
+/* small caps for all the little labels */
+.eyebrow,.block-title,.nav a,.btn,.offer dt,.program-meta span,cite,.events time{
+  font-family:var(--font-text);font-variant:small-caps;text-transform:lowercase;letter-spacing:.12em}
+.block-title{font-size:1rem;font-weight:500;color:var(--gold);text-align:center}
+.block-title::before,.block-title::after{content:"";display:inline-block;width:2.5rem;height:1px;background:var(--line-strong);vertical-align:middle;margin:0 .9rem}
+.brand{font-variant:small-caps;letter-spacing:.08em;font-size:1.3rem}
+.nav a{font-size:1rem}
+
+/* Hero: centred, portrait in an oval frame */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8rem var(--pad) 0}
+.hero-media{order:0;margin-bottom:2.5rem}
+.hero-portrait{width:min(300px,62vw);aspect-ratio:4/5;object-fit:cover;border-radius:50%;
+  outline:1px solid var(--gold);outline-offset:10px}
+.hero-text{max-width:44rem;margin:0 auto 4rem}
+.eyebrow{color:var(--gold);font-size:1rem;margin-bottom:.8rem}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);font-weight:400;letter-spacing:.01em;line-height:1}
+.hero-title{font-family:var(--font-display);font-style:italic;font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--accent);margin:.8rem 0 1.4rem}
+.hero-title::before,.hero-title::after{content:"—";color:var(--gold);margin:0 .7rem;font-style:normal}
+.hero-tagline{margin:0 auto 2.2rem}
+.doors{justify-content:center}
+
+/* Buttons: understated, like engraved type */
+.btn{border-radius:0;font-size:1rem;padding:.7rem 1.6rem}
+.btn-ghost{border-color:var(--line-strong)}
+
+/* Sections: centred title with ornament */
+.section{max-width:1040px;margin:0 auto;text-align:left}
+.section-head{text-align:center;margin-bottom:2.5rem}
+.section h2{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:400;font-style:italic}
+.section h2::after{content:"";display:block;width:4rem;height:1px;background:var(--gold);margin:1.2rem auto 0}
+.lead{margin:0 auto;text-align:center;font-style:italic;font-size:1.3rem}
+.cta-row{justify-content:center;text-align:center}
+.section + .section{border-top:1px solid var(--line)}
+
+/* Lessons as a programme card */
+.card{border:1px solid var(--line-strong);outline:1px solid var(--line);outline-offset:-6px;padding:1.8rem;box-shadow:none}
+.card h3{font-family:var(--font-display);font-size:1.6rem;font-weight:500;text-align:center}
+.offer dl div{grid-template-columns:5rem 1fr}
+.offer dl div:last-child{border-top:1px solid var(--line);padding-top:.6rem}
+.offer dl div:last-child dd{color:var(--accent);font-style:italic;font-weight:400;font-size:1.1rem}
+
+/* Programmes read like a printed concert programme */
+.programs{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line-strong)}
+.program{border:0;outline:0;border-bottom:1px solid var(--line-strong);padding:2rem 0;display:grid;grid-template-columns:1fr 2fr;gap:.4rem 3rem;background:none}
+.program h3{text-align:left;font-style:italic;grid-column:1;grid-row:2;margin:0}
+.program-meta{grid-column:1;grid-row:1;margin:0}
+.program-meta span{border:0;padding:0;color:var(--gold);font-size:.95rem}
+.program-meta span+span::before{content:"· ";}
+.program>p{grid-column:2;grid-row:1/3;align-self:center;margin:0;color:var(--ink)}
+.program .works{grid-column:2}
+.works ul li{padding:.15rem 0;border-bottom:1px dotted var(--line-strong)}
+.works summary{color:var(--accent)}
+.card:hover{border-color:var(--line-strong)}
+
+.venues{justify-content:center;font-style:italic;font-size:1.45rem;text-align:center}
+.venues li:not(:last-child)::after{content:"·";margin-left:1.5rem;color:var(--gold);font-style:normal}
+.embed{border:1px solid var(--line-strong)}
+figcaption{text-align:center;font-style:italic}
+
+.ticks li::before{content:"◆";width:auto;height:auto;background:none;color:var(--gold);font-size:.55rem;top:1.05rem}
+summary::after{color:var(--gold)}
+
+/* Quotes: centred, like press notices */
+.quotes{max-width:1040px;margin:0 auto;text-align:center;border:0;border-top:3px double var(--line-strong);border-bottom:3px double var(--line-strong)}
+blockquote p{font-family:var(--font-display);font-style:italic;font-size:1.65rem}
+cite{color:var(--gold)}
+
+.events li{grid-template-columns:9rem 1fr auto}
+.events strong{font-family:var(--font-display);font-size:1.3rem;font-style:italic}
+.events time{color:var(--accent);font-size:1rem}
+
+.bio{font-style:normal;text-align:left}
+.bio::first-letter{float:left;font-family:var(--font-display);font-size:4.2em;line-height:.8;padding:.08em .1em 0 0;color:var(--accent)}
+.cred{text-align:center}
+.cred ul li{padding:.25rem 0}
+
+.contact-grid{text-align:center}
+.contact-grid .doors,.social{justify-content:center}
+.contact-email{font-style:italic}
+.footer{justify-content:center;gap:2rem;font-variant:small-caps;letter-spacing:.1em;border-top:3px double var(--line-strong)}
+
+@media (max-width:720px){
+  body{font-size:17px}
+  .program{grid-template-columns:1fr}
+  .program h3,.program-meta,.program>p,.program .works{grid-column:1;grid-row:auto}
+  .hero{padding-top:5.5rem}
+}
