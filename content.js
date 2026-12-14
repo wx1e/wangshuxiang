@@ -166,7 +166,7 @@ window.SITE = {
     resume: ""
   },
 
-  /* ---- TEACHING & LECTURES ------------------------------------------ */
+  /* ---- TEACHING ------------------------------------------ */
   teaching: {
     intro: "Alongside her performing career, Wangshu maintains a private cello studio in New York, teaches at Opus One Music, and lectures for DOROT University Without Walls.",
     offers: [
@@ -187,7 +187,7 @@ window.SITE = {
     responseTime: "",
     management: [],
     pressEmail: "",
-    Formspree: "https://formsubmit.co/xwscello@gmail.com",   // messages go to her email; the first one asks her to click Activate
+    formEndpoint: "https://formsubmit.co/xwscello@gmail.com",   // messages go to her email; the first one asks her to click Activate
     social: [
        {
           platform: "Instagram",
@@ -197,6 +197,7 @@ window.SITE = {
           platform: "Youtube",
           url: "http://www.youtube.com/@wangshuxiang"
        }
-    ]                
+    ],
+     socialText: "Follow me on Instagram and Youtube" 
   }
 };
