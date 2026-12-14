@@ -188,6 +188,15 @@ window.SITE = {
     management: [],
     pressEmail: "",
     Formspree: "https://formsubmit.co/xwscello@gmail.com",   // messages go to her email; the first one asks her to click Activate
-    social: []                // TODO: her YouTube channel / Instagram links
+    social: [
+       {
+          platform: "Instagram",
+          url: "https://www.instagram.com/wangshuxx/"
+       },
+       {
+          platform: "Youtube",
+          url: "http://www.youtube.com/@wangshuxiang"
+       }
+    ]                
   }
 };
