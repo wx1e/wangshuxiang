@@ -1,0 +1,38 @@
+{
+  "name": "musician-site-kit",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Static website kit for classical musicians and music teachers. Edit content.js, run build.",
+  "scripts": {
+    "build": "node site/build.js",
+    "start": "node site/build.js && node site/serve.js",
+    "check": "node site/build.js --check",
+    "audit": "node site/audit.js",
+    "new-theme": "node site/new-theme.js",
+    "audit:text": "node site/build.js && node site/audit-lines.js dist text && node site/audit-reading.js dist text",
+    "ready": "node site/ready.js",
+    "final": "node site/ready.js && node site/build.js --check && node site/audit.js --current && npm run audit:text && node site/build.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/italiana": "^5.3.1",
+    "@fontsource/old-standard-tt": "^5.3.1",
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@fontsource/syne": "^5.3.1",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.63.0",
+    "sharp": "^0.35.6"
+  }
+}
