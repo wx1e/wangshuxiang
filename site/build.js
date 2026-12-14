@@ -70,6 +70,22 @@ function validate(S) {
   else if (!/^https:\/\/[^/]+/.test(S.meta.siteUrl)) err('meta.siteUrl must start with https://, e.g. "https://lenamoreau.com"');
   if (S.accent && !/^#[0-9a-f]{3,8}$/i.test(S.accent)) err('accent must be a colour like "#2f5d50"');
   if (S.palette && S.palette !== "photo") err('palette can be "photo" (colours taken from the home photo) or left empty');
+  /* social links: forgive common AI/hand-edit slips (platform/name instead of label, http://, no label at all) */
+  const CO = S.contact = S.contact || {};
+  const SOCIAL_NAMES = { "instagram.com": "Instagram", "youtube.com": "YouTube", "youtu.be": "YouTube", "facebook.com": "Facebook", "soundcloud.com": "SoundCloud", "spotify.com": "Spotify", "tiktok.com": "TikTok", "x.com": "X", "twitter.com": "X", "linkedin.com": "LinkedIn", "vimeo.com": "Vimeo", "bandcamp.com": "Bandcamp", "music.apple.com": "Apple Music", "xiaohongshu.com": "Xiaohongshu", "bilibili.com": "Bilibili", "weibo.com": "Weibo" };
+  CO.social = (CO.social || []).filter(x => x && tx(x.url)).map((x, i) => {
+    const s = Object.assign({}, x), where = "contact.social[" + (i + 1) + "]";
+    if (/^http:\/\//i.test(s.url)) { s.url = s.url.replace(/^http:/i, "https:"); warn(where + ": link changed to https:// (" + s.url + ")"); }
+    if (!tx(s.label)) {
+      const host = (() => { try { return new URL(s.url).hostname.replace(/^www\.|^m\./, ""); } catch (e) { return ""; } })();
+      const known = Object.keys(SOCIAL_NAMES).find(h => host === h || host.endsWith("." + h));
+      const lab = tx(s.platform) || tx(s.name) || tx(s.title) || (known && SOCIAL_NAMES[known]) || host;
+      s.label = /^youtube$/i.test(lab) ? "YouTube" : lab;
+      warn(where + ': uses "' + (s.platform ? "platform" : s.name ? "name" : "no label") + '" — showing it as "' + s.label + '". The usual form is { label: "' + s.label + '", url: "…" }');
+    }
+    return s;
+  });
+  Object.keys(CO).forEach(k => { if (!["email", "phone", "responseTime", "management", "pressEmail", "formEndpoint", "social"].includes(k)) warn('contact.' + k + ' is not used by any design, so it does nothing'); });
   if (S.labels) Object.keys(S.labels).forEach(k => { if (!LABELS.en[k]) warn('labels: "' + k + '" is not a known label name, so it does nothing (see README)'); });
   (S.projects || []).forEach((p, i) => {
     const where = "projects[" + (i + 1) + "]";
