@@ -122,10 +122,10 @@ window.SITE = {
       { src: "assets/wangshu-xiang-with-orchestra.jpg", credit: "", alt: "Wangshu Xiang performing with an orchestra", focus: "23% 57%" },
       { src: "assets/wangshu-xiang-orchestra.jpg", credit: "", alt: "Wangshu Xiang performing with an orchestra", focus: "45% 35%" },
       { src: "assets/wangshu-xiang-on-stage-1.jpg", credit: "", alt: "Wangshu Xiang performing with an orchestra", focus: "50% 21%" },
-      { src: "assets/wangshu-xiang-rooftop.jpg", credit: "", alt: "Wangshu Xiang with her cello on a New York rooftop" }
+      { src: "assets/wangshu-xiang-rooftop.jpg", credit: "", alt: "Wangshu Xiang with her cello on a New York rooftop", gallery: true }
     ],
-    photoGrid: false,         // no photo grid on Biography; presenters get all photos in one ZIP below
-    files: [ { label: "Press photos (high resolution, ZIP)", file: "assets/wangshu-xiang-press-photos.zip" } ],
+    photoGrid: false,         // no photo grid, no downloads; photos marked gallery: true close the Biography page
+    files: [],
     kit: ""
   },
 
