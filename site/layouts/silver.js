@@ -217,7 +217,9 @@ exports.render = function (S, o, H) {
       return head(L("biography")) + band("fog", '<div class="sv-split' + (photo ? "" : " sv-split-bare") + '">' + photo + text + "</div>", "sv-band-split") +
         band("slate", sec(L("reviews"), has(PR.quotes) ? quotes(PR.quotes) : "")) +
         band("concrete", plateRow(2, "l") + sec(W("background"), creds)) +
-        band("fog", sec(L("photos"), photos) +
+        // photos marked gallery: true close the page: natural colour, a hairline frame set off the photo, her city as a quiet label; no downloads
+        band("fog", (PR.photoGrid === false && (PR.photos || []).some(ph => ph && ph.gallery) ? '<div class="sv-gallery">' + (t(P.location) ? '<p class="sv-cap sv-gal-l" aria-hidden="true">' + T(P.location) + "</p>" : "") + list((PR.photos || []).filter(ph => ph && ph.gallery).slice(0, 2), ph => '<figure class="sv-gal"><div class="sv-gal-f">' + img(ph.src, { alt: t(ph.alt || P.name), sizes: "(max-width: 900px) 92vw, 30vw" }) + "</div>" + (t(ph.credit) ? '<figcaption class="sv-credit">' + esc(W("photograph")) + " © " + T(ph.credit) + "</figcaption>" : "") + "</figure>") + "</div>" : "") +
+          sec(L("photos"), photos) +
           sec(L("downloads"), has(dl) ? '<ul class="sv-lines">' + list(dl, d => "<li>" + go(u(d.file), t(d.label), " download", "down") + "</li>") + "</ul>" : ""));
     },
 
