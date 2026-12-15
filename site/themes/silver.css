@@ -396,3 +396,14 @@ main{padding:0;flex:1 0 auto}
 /* footer with several social links: wrap instead of pushing past the screen edge */
 .sv-foot-links{flex-wrap:wrap;min-width:0;max-width:100%}
 @media (max-width:480px){.sv-foot-links{flex-basis:100%;justify-content:flex-start}}
+
+/* closing gallery on Biography (press.photos with gallery: true): natural colour, offset hairline frame, city label; no downloads */
+.sv-gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;margin-top:clamp(4rem,9vw,7.5rem)}
+.sv-gal-l{grid-column:4/span 3;grid-row:1;margin:0 0 .35rem;color:var(--muted)}
+.sv-gal{grid-column:7/span 4;grid-row:1;margin:0;min-width:0}
+.sv-gal+.sv-gal{grid-column:11/span 2}
+.sv-gal-f{position:relative;margin:0 14px 14px 0}
+.sv-gal-f::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid currentColor;opacity:.32;pointer-events:none}
+.sv-gal img{position:relative;z-index:1;display:block;width:100%;height:auto}
+@media (max-width:900px){.sv-gallery{align-items:start}.sv-gal-l{grid-column:1/-1;grid-row:2;margin:1.6rem 0 0}.sv-gal{grid-column:2/-1}.sv-gal+.sv-gal{grid-column:1/-1;grid-row:3;margin-top:var(--gap)}}
+@media (prefers-reduced-motion:no-preference){.sv-gal-f::after{transition:inset .6s ease}.sv-gal:hover .sv-gal-f::after{inset:9px -9px -9px 9px}}
