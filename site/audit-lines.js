@@ -13,6 +13,14 @@ const srv = http.createServer((q, r) => { let p = path.join(dist, decodeURICompo
       await pg.goto(`http://localhost:${port}/${f}.html`); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(300);
       const res = await pg.evaluate(() => {
         const out = [];
+        // decorative ordinal markers ("01", "02" …, or the same made by CSS counters) are not allowed: see docs/DESIGN-BRIEF.md
+        document.querySelectorAll('body *').forEach(el => {
+          if (!el.offsetParent || el.closest('script,style')) return;
+          const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('').trim();
+          const before = getComputedStyle(el, '::before').content.replace(/^"|"$/g, '');
+          const isCounter = /counter\(/.test(getComputedStyle(el, '::before').content) || /^0[1-9]$/.test(before);
+          if (/^0[1-9]$/.test(own) || isCounter) out.push({ issues: 'ordinal-marker', tag: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : ''), last: own || before || 'counter', text: el.parentElement.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) });
+        });
         document.querySelectorAll('h1,h2,h3,h4,p,li,dd,dt,figcaption,blockquote,summary,a,span').forEach(el => {
           if (el.closest('[hidden],.sr-only,.visually-hidden') || !el.offsetParent) return;
           // only leaf-ish text blocks
