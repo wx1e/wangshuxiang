@@ -38,10 +38,15 @@ h1,h2,h3{letter-spacing:-.01em}
 .sv-name,.sv-h1,.sv-yr-n,.sv-num,.footer-name{font-stretch:125%;font-family:var(--font-display)}
 
 /* ---------- top bar ---------- */
-.topbar{position:static;padding:1.15rem var(--pad);gap:2rem;align-items:baseline;background:var(--bg);transition:none}
-.topbar.scrolled{background:var(--bg);backdrop-filter:none;box-shadow:none}
+/* the bar stays with the reader: pinned, a hairline once scrolled, tucked away while reading down (see silver.client.js) */
+.topbar{position:sticky;top:0;z-index:60;padding:1.15rem var(--pad);gap:2rem;align-items:baseline;background:var(--bg);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.topbar.scrolled{background:var(--bg);backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
+.topbar.tuck{transform:translateY(-100%)}
+html{scroll-padding-top:4.5rem}
 .brand{color:var(--ink);font-weight:600}
-.page-home .brand{visibility:hidden}
+.page-home .brand{visibility:hidden;opacity:0;transition:opacity .3s}
+.page-home .topbar.past .brand{visibility:visible;opacity:1}
+@media (prefers-reduced-motion:reduce){.topbar,.page-home .brand{transition:none}}
 .nav{gap:1.8rem}
 .nav a{color:var(--muted);padding:.3rem 0}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
@@ -137,7 +142,7 @@ main{padding:0;flex:1 0 auto}
 /* ---------- a year and its programmes ---------- */
 .sv-year{margin-top:clamp(4rem,9vw,7rem);align-items:start}
 .sv-band>.sv-year:first-child{margin-top:0}
-.sv-yr{grid-column:1/5;display:flex;flex-direction:column;gap:.6rem;position:sticky;top:1.5rem;min-width:0}
+.sv-yr{grid-column:1/5;display:flex;flex-direction:column;gap:.6rem;position:sticky;top:5rem;min-width:0}
 .sv-yr-n{font-size:clamp(3.4rem,8.4vw,8.5rem);font-weight:300;line-height:.84;letter-spacing:-.05em;margin-left:-.05em}
 .sv-yr-word .sv-yr-n{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:400;letter-spacing:-.03em;line-height:1.02;font-stretch:112%;margin-left:0}
 .sv-tables{grid-column:5/-1;display:grid;gap:clamp(2.8rem,6vw,4.5rem);min-width:0}
