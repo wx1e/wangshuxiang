@@ -119,7 +119,6 @@ exports.render = function (S, o, H) {
     return '<section class="sv-sec' + (cls ? " " + cls : "") + '" aria-labelledby="' + id + '"><' + (hx || "h2") + ' class="' + (quiet ? "sr-only" : "sv-cap sv-sec-h") + '" id="' + id + '">' + esc(title) + "</" + (hx || "h2") + '><div class="sv-sec-b">' + inner + "</div></section>";
   }
   const head = (title, inner, cls) => '<div class="sv-band rg-fog sv-band-head' + (cls ? " " + cls : "") + '"><header class="sv-head"><h1 class="sv-h1">' + esc(title) + "</h1>" + (inner || "") + "</header></div>";
-  const two = n => (n < 10 ? "0" : "") + n;
 
   /* one programme as an index table: position, composer, work; a row with a recording opens */
   function table(b, hx) {
@@ -127,8 +126,8 @@ exports.render = function (S, o, H) {
     return '<article class="sv-table" id="' + b.id + '"><header class="sv-table-h"><' + hx + ' class="sv-title">' + esc(b.title) + "</" + hx + ">" +
       (has(sub) ? '<p class="sv-cap sv-forces">' + sub.map(esc).join(", ") + "</p>" : "") + "</header>" +
       (has(b.works) ? '<ol class="sv-rows">' + b.works.map((w, i) => {
-        const line = '<span class="sv-no" aria-hidden="true">' + two(i + 1) + "</span>" +
-          '<span class="sv-comp">' + esc(w.c) + "</span>" + (w.c ? '<span class="sr-only">: </span>' : "") + '<span class="sv-piece">' + esc(w.k) + "</span>";
+        // no ordinal numbers: a program is a list of works, not a ranking
+        const line = '<span class="sv-comp">' + esc(w.c) + "</span>" + (w.c ? '<span class="sr-only">: </span>' : "") + '<span class="sv-piece">' + esc(w.k) + "</span>";
         return w.m ? '<li class="sv-row" id="' + w.id + '"><details class="sv-item"><summary>' + line + '<span class="sv-mark" aria-hidden="true"></span></summary>' +
             '<div class="sv-player">' + H.mediaEmbed(w.m) + "</div></details></li>"
           : '<li class="sv-row" id="' + w.id + '"><p class="sv-line">' + line + "</p></li>";
