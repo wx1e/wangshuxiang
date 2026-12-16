@@ -39,14 +39,16 @@ h1,h2,h3{letter-spacing:-.01em}
 
 /* ---------- top bar ---------- */
 /* the bar stays with the reader: pinned, a hairline once scrolled, tucked away while reading down (see silver.client.js) */
-.topbar{position:sticky;top:0;z-index:60;padding:1.15rem var(--pad);gap:2rem;align-items:baseline;background:var(--bg);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
-.topbar.scrolled{background:var(--bg);backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
+.topbar{position:sticky;top:0;z-index:60;padding:1.15rem var(--pad);gap:2rem;align-items:baseline;background-color:var(--bg);background-image:var(--grain);color:var(--ink);transition:transform .42s cubic-bezier(.22,.61,.36,1),background-color .45s ease,color .45s ease,box-shadow .45s ease}
+.topbar.scrolled{background-color:var(--bg);background-image:var(--grain);backdrop-filter:none;box-shadow:0 1px 0 var(--line)}
+/* over a dark band the bar turns slate too, so it never becomes a bright stripe across a dark page */
+.topbar.on-dark{--bg:var(--slate);--ink:var(--slate-ink);--muted:var(--slate-muted);--line:var(--slate-line)}
 .topbar.tuck{transform:translateY(-100%)}
 html{scroll-padding-top:4.5rem}
 .brand{color:var(--ink);font-weight:600}
 .page-home .brand{visibility:hidden;opacity:0;transition:opacity .3s}
 .page-home .topbar.past .brand{visibility:visible;opacity:1}
-@media (prefers-reduced-motion:reduce){.topbar,.page-home .brand{transition:none}}
+@media (prefers-reduced-motion:reduce){.topbar{transition:background-color .2s,color .2s}.topbar.tuck{transform:none}.page-home .brand{transition:none}}
 .nav{gap:1.8rem}
 .nav a{color:var(--muted);padding:.3rem 0}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
